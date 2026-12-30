@@ -40,6 +40,11 @@ export function frameFeatures(landmarks: Point[], width: number, height: number)
   })
 }
 
+// Gap between the middle of the inner lips, in eye distances. For display only.
+const INNER_TOP = LIP_POINTS.indexOf(13) * 2 + 1
+const INNER_BOTTOM = LIP_POINTS.indexOf(14) * 2 + 1
+export const mouthOpenness = (frame: number[]) => Math.abs(frame[INNER_BOTTOM] - frame[INNER_TOP])
+
 function resample(frames: Frames, steps: number): Frames {
   return Array.from({ length: steps }, (_, i) => {
     const t = (i * (frames.length - 1)) / (steps - 1)

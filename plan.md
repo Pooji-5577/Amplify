@@ -40,7 +40,7 @@ The app recognises a **personal set of phrases**, learned from the user's own re
 3. The new attempt is compared with the user's recordings using dynamic time warping (nearest match).
 4. The top three phrases are shown. The browser's built-in speech reads the chosen one.
 
-This needs no model training and no server-side inference. If accuracy is not good enough, the next step is a small temporal CNN that turns each recording into a vector for matching. The existing lip-reading CNN is not in this folder and the plan does not depend on it.
+This needs no model training and no server-side inference. If accuracy is not good enough, the next step is a small temporal CNN that turns each recording into a vector for matching. The earlier lip-reading CNN (MIRACL-VC1_CNN) will not be used in the app: its dataset is for research only, and the 91.56% model is not saved in the repo. We can mention it in the article as earlier work.
 
 | Part | Choice |
 |---|---|
@@ -67,6 +67,8 @@ This needs no model training and no server-side inference. If accuracy is not go
 Jan 14–15 is emergency buffer only.
 
 ## 5. Go/no-go test (December 20)
+
+**Update, December 30:** the test is late, so it is now 10 phrases, 5 recordings each, then 3 attempts per phrase (30 attempts), with the same targets. If it passes, we go with a smaller phrase set and say so openly.
 
 20 phrases, 5 recordings each, then 3 new attempts per phrase (60 attempts).
 

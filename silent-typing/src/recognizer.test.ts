@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import * as original from '../../recognition-test/recognizer.js'
 import { frameFeatures, isUsable, LIP_POINTS, prepare, rank, STEPS, type Point } from './recognizer.ts'
 
 function face({ open = 0.02, dx = 0, dy = 0, zoom = 1, tilt = 0 } = {}): Point[] {
@@ -31,6 +30,26 @@ const say = (beats: number, length: number, noise = 0) =>
     ),
   )
 
+// Scores the recognition test page gives for the same input, so its measured
+// accuracy still describes this app.
+const TEST_PAGE_SCORES: Record<number, [string, number][]> = {
+  1: [
+    ['beats-1', 0.013214294],
+    ['beats-2', 0.061042261],
+    ['beats-3', 0.085897371],
+  ],
+  2: [
+    ['beats-2', 0.013194451],
+    ['beats-3', 0.051759489],
+    ['beats-1', 0.065376997],
+  ],
+  3: [
+    ['beats-3', 0.01423768],
+    ['beats-2', 0.053568442],
+    ['beats-1', 0.090535364],
+  ],
+}
+
 test('features ignore head position, distance and tilt', () => {
   const a = frameFeatures(face(), 640, 640)
   const b = frameFeatures(face({ dx: 0.1, dy: -0.05, zoom: 1.6, tilt: 0.3 }), 640, 640)
@@ -52,10 +71,10 @@ test('ranks the right phrase first, with the same scores as the test page', () =
     const attempt = say(beats, 45, 0.001)
     const ranked = rank(attempt, templates)
     assert.equal(ranked[0].phraseId, `beats-${beats}`)
-    assert.deepEqual(
-      ranked.map((r) => [r.phraseId, r.score]),
-      original.rank(attempt, recordings).map((r: { phrase: string; score: number }) => [r.phrase, r.score]),
-    )
+    TEST_PAGE_SCORES[beats].forEach(([phraseId, score], i) => {
+      assert.equal(ranked[i].phraseId, phraseId)
+      assert.ok(Math.abs(ranked[i].score - score) < 1e-6)
+    })
   }
 })
 

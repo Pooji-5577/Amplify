@@ -16,28 +16,28 @@ See [plan.md](plan.md) for the reasons behind these. Owner: **You** means only y
 
 - [x] Build the test page: webcam, lip landmarks, hold space to record (Claude)
 - [x] Write the matching code and its unit tests (Claude)
-- [ ] Choose 20 phrases that look different on the lips (Both; a draft list is on the test page)
+- [x] Choose phrases that look different on the lips (Both; cut from 20 to 10 on Dec 30, list on the test page)
 - [ ] Record 5 examples of each phrase (You)
-- [ ] Run 60 test attempts and export the data (You)
+- [ ] Run 30 test attempts and export the data (You)
 - [ ] Analyse the confusions and improve the matching (Claude)
 - [ ] Repeat one test on another day, in different lighting (You)
 - [ ] **Dec 20: go/no-go decision** (Both)
 
 ## Phase 2: Core app (Dec 21–27)
 
-- [ ] Create the React and Amplify project with the Amplify skill (Claude)
+- [x] Create the React and Amplify project with the Amplify skill (Claude): in `silent-typing/`, Amplify Gen 3
 - [ ] Set up a Git repo and connect it to Amplify Hosting (Both)
-- [ ] Add sign-in (Claude)
-- [ ] Add private per-user storage for phrases and lip data (Claude)
-- [ ] Build the screen to add, record, edit and delete phrases (Claude)
-- [ ] Build the speak screen: top three guesses, speech, typed text (Claude)
-- [ ] Add "delete all my data" (Claude)
+- [ ] Add sign-in (Claude): written, untested until AWS sign-in works
+- [ ] Add private per-user storage for phrases and lip data (Claude): written, untested until AWS sign-in works
+- [x] Build the screen to add, record, edit and delete phrases (Claude)
+- [x] Build the speak screen: top three guesses, speech, typed text (Claude)
+- [x] Add "delete all my data" (Claude): tested on this device, not yet with an account
 - [ ] Deploy to a public URL and check it on a second device (Both)
 
 ## Phase 3: Polish and test (Dec 28 – Jan 3)
 
 - [ ] Add a try-it mode that needs no account (Claude)
-- [ ] Add starter phrase sets (Claude)
+- [x] Add starter phrase sets (Claude)
 - [ ] Save corrections as new examples (Claude)
 - [ ] Start and stop recording automatically (Claude)
 - [ ] Warn when two phrases are too similar (Claude)

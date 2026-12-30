@@ -1,5 +1,5 @@
 import type { FaceLandmarker } from '@mediapipe/tasks-vision'
-import { frameFeatures, type Take } from './recognizer.ts'
+import { frameFeatures, mouthOpenness, type Take } from './recognizer.ts'
 
 // Turns the webcam into lip points. Video frames are never stored or sent.
 export class LipTracker {
@@ -13,6 +13,7 @@ export class LipTracker {
   constructor(
     private video: HTMLVideoElement,
     private onFace: (visible: boolean) => void,
+    private onMouth: (openness: number) => void,
   ) {}
 
   async start() {
@@ -24,7 +25,11 @@ export class LipTracker {
         runningMode: 'VIDEO',
         numFaces: 1,
       })
-      if (this.stopped) return landmarker.close()
+      if (this.stopped) {
+        landmarker.close()
+        this.stop()
+        return
+      }
       this.landmarker = landmarker
       this.video.srcObject = this.stream
       await this.video.play()
@@ -62,8 +67,11 @@ export class LipTracker {
       const face = this.landmarker!.detectForVideo(video, performance.now()).faceLandmarks[0]
       this.onFace(Boolean(face))
       if (this.take) {
-        if (face) this.take.frames.push(frameFeatures(face, video.videoWidth, video.videoHeight))
-        else this.take.missed++
+        if (face) {
+          const frame = frameFeatures(face, video.videoWidth, video.videoHeight)
+          this.take.frames.push(frame)
+          this.onMouth(mouthOpenness(frame))
+        } else this.take.missed++
       }
     }
     this.timer = requestAnimationFrame(this.loop)
